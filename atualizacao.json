@@ -4,5 +4,6 @@
   "encoding": "base64",
   "sha256": "43a840800f5fb3bf75b2ec88d3b7ad657e9b4256c82446f13af474f37857f4ab",
   "size": 1048715,
-  "notes": "Correcoes do teste de primeira vez: primeira abertura mais clara e sem travar, package.json da biblioteca do TikTok no pacote e instalacao dela conferida"
+  "notes": "Correcoes do teste de primeira vez: primeira abertura mais clara e sem travar, package.json da biblioteca do TikTok no pacote e instalacao dela conferida",
+  "novidades": "### 🔧 O que foi arrumado e bugs corrigidos na 0.5.3\n\n- 👋 **Primeira abertura mais clara e sem travar**: o assistente de primeira vez aparece só na primeira vez — não fica voltando a cada abertura.\n- 🔗 **Colar o link inteiro do canal agora funciona**: pode colar o endereço completo da Twitch/TikTok que ele entende, sem precisar recortar só o nome.\n- 📦 **Biblioteca do TikTok completa no pacote**, com a instalação dela conferida — menos chance de a leitura do TikTok falhar por arquivo faltando.\n\n> 💡 Na versão anterior chegou o **modo Só TTS** (para quem usa outro OBS), os botões de copiar os links dos overlays para qualquer OBS, o controle do OBS externo e a escolha de saída de som separada."
 }
