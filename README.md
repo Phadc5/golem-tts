@@ -1,56 +1,203 @@
-# Golem TTS
+<div align="center">
 
-**Leitor de chat das lives do Golem** — um aplicativo de computador que lê em voz alta, durante a live, as mensagens do chat da Twitch e do TikTok, para o dono não precisar parar de jogar para ler.
+# 🔴🟣 GOLEM TTS 🟣🔴
 
-**Versão atual: 0.5.3** · Criado por **Pedrão_PH**
+### 🗣️ O leitor de chat das lives do Golem — o chat da Twitch e do TikTok lido em voz alta, na hora
 
-## O que é
+**Você joga. Ele lê. Uma voz para cada plataforma, para saber de onde veio só de ouvir.**
 
-O Golem TTS acompanha o chat das lives do Golem_Sinistro e transforma cada mensagem em voz, com **uma voz para a Twitch e outra para o TikTok**, para saber de onde veio a mensagem só de ouvir. Ele conversa com o **Golem Studio** (o estúdio da live) e também funciona sozinho, com outro OBS. Faz parte do ecossistema Golem, junto do bot de Discord.
+![Versão atual](https://img.shields.io/badge/vers%C3%A3o%20atual-0.5.3-dc2626?style=for-the-badge)
+![Plataforma](https://img.shields.io/badge/plataforma-Windows-7c3aed?style=for-the-badge)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-autom%C3%A1tica-16a34a?style=for-the-badge)
 
-## Recursos principais
+### ✍️ criado por **Pedrão_PH**
 
-- **Leitura do chat da Twitch e do TikTok** em voz alta, com voz diferente por plataforma
-- **10 vozes naturais** para escolher, com velocidade, tom e volume ajustáveis
-- **Tudo configurável**: cada recurso pode ser ligado/desligado e aumentado/diminuído
-- **Assistente de primeira vez**, para configurar sem se perder
-- **Alertas e overlays para a tela da live** (5 overlays prontos para colar em qualquer OBS), com posição e tamanho ajustáveis
-- **Modo Só TTS**: para quem usa outro OBS e só quer a leitura do chat, com os links dos overlays para copiar e controle do OBS externo
-- **Saída de som separada**, para a voz sair onde a pessoa quiser
-- **Dicionário de pronúncia**, voz por pessoa, palavra de destaque e lista de quem pode ou não ser lido
-- **Pontos, sorteio, enquete e roda** para brincar com o chat durante a live
-- **Backup e restauração** das configurações, sem senhas nem chaves
+<img src="imagens/golem-tts.svg" alt="Tela real do Golem TTS" width="920">
 
-## Como funciona a atualização
+<sub>📸 Tela real do aplicativo, do jeito que ele abre no computador.</sub>
 
-Este repositório é o **canal de atualização** do Golem TTS:
+</div>
 
-- Cada versão nova é publicada aqui: `atualizacao.json` (o manifesto, com versão, tamanho e código de conferência) + `atualizacoes/GolemTTS-<versão>.zip.b64` (o pacote)
-- O aplicativo lê o manifesto deste repositório e percebe sozinho quando há versão nova
-- Clicando em atualizar no aplicativo, ele baixa, confere o tamanho e o código do pacote, aplica e reabre sozinho, sem precisar baixar nem instalar arquivo na mão
-- Quem já tem o aplicativo não precisa fazer nada além de abrir: atualizar os arquivos aqui atualiza o PC de quem tiver o app
+---
 
-## Como instalar
+## 📌 Índice
 
-A primeira instalação é feita pelo instalador do Golem TTS. Depois de instalado, todas as atualizações chegam sozinhas por este repositório, do jeito explicado acima.
+- [🎯 O que é](#-o-que-é)
+- [👥 Para quem é](#-para-quem-é)
+- [✨ Recursos detalhados](#-recursos-detalhados)
+- [⬇️ Como instalar](#️-como-instalar)
+- [🔄 Como funciona a atualização automática](#-como-funciona-a-atualização-automática)
+- [🛡️ Aviso do Windows na primeira instalação](#️-aviso-do-windows-na-primeira-instalação-smartscreen)
+- [❓ Perguntas frequentes](#-perguntas-frequentes)
+- [✍️ Crédito](#️-crédito)
 
-### Aviso do Windows na primeira instalação (SmartScreen)
+---
+
+## 🎯 O que é
+
+O **Golem TTS** acompanha o chat das lives do **Golem_Sinistro** e transforma cada mensagem em **voz**, durante a live, para o dono **não precisar parar de jogar para ler**.
+
+O truque dele: **uma voz para a Twitch e outra para o TikTok**. Só de ouvir, você já sabe de onde a mensagem veio — sem olhar para a tela.
+
+Ele conversa com o **Golem Studio** (o estúdio da live) e também funciona **sozinho, com outro OBS**. Faz parte do ecossistema Golem, junto do bot de Discord: cada aplicativo faz a sua parte e eles se falam.
+
+> 💡 A ideia é simples: ligou a leitura, o chat inteiro passa a falar com você — mensagem, presente, seguidor novo e raid, tudo anunciado na hora.
+
+## 👥 Para quem é
+
+| 👤 Quem | 🎁 O que ganha |
+|---|---|
+| 🎮 Quem faz live jogando | Ouve o chat sem tirar o olho do jogo |
+| 📱 Quem faz live no TikTok e na Twitch ao mesmo tempo | Os dois chats lidos juntos, cada um com a sua voz |
+| 🎬 Quem usa o Golem Studio | Alertas e chat integrados na cena da live |
+| 🖥️ Quem usa outro OBS | Modo Só TTS, com os links dos overlays para colar em qualquer OBS |
+| 🆕 Quem está começando | Assistente de primeira vez guiando a configuração |
+
+---
+
+## ✨ Recursos detalhados
+
+### 🗣️ Leitura do chat, do seu jeito
+
+- 💬 **Twitch e TikTok** lidos em voz alta, com **voz diferente por plataforma**
+- 🎚️ Escolha ler **só Twitch, só TikTok ou os dois** — vale na hora
+- ⏸️ **Pausar a leitura**, pular a mensagem atual, **repetir a última** e limpar a fila
+- 🤫 **Silêncio rápido** para calar tudo num clique
+- 📋 **Últimas mensagens e fila** sempre visíveis, com contador sincronizado
+- 💾 **Canais salvos**: salvou, reconecta sozinho; trocar de canal limpa a fila antiga
+
+### 🎙️ Vozes
+
+- 🌟 **10 vozes naturais** para escolher, separadas por plataforma
+- 🎛️ **Velocidade, tom e volume** ajustáveis para cada voz
+- 🎭 **Estilos de personagem**: grave, aguda, robô, vilão, herói, narrador e mais
+- 👤 **Voz por pessoa**: aquela pessoa do chat sempre com a mesma voz
+- ➕ **Adicionar voz por código**, além das que já vêm
+- 🔊 **Saída de som separada**: a voz sai onde você quiser (fone, caixa, outro dispositivo)
+
+### ⚙️ Tudo configurável
+
+Cada recurso pode ser **ligado/desligado e aumentado/diminuído** — nada é empurrado goela abaixo:
+
+| ⚙️ Ajuste | 🧭 Para quê |
+|---|---|
+| 📖 **Dicionário de pronúncia** | Ensinar como se fala uma palavra ou nome |
+| ⭐ **Palavra de destaque** | Avisar quando uma palavra importante aparece no chat |
+| ✅ **Lista de quem pode ou não ser lido** | Controle total de quem entra na leitura |
+| 🛡️ **Só moderador/assinante** (Twitch) | Filtrar quem é lido quando o chat lota |
+| 🎁 **Presente grande, seguidor novo e raid** | Anúncios especiais com som, na hora que acontece |
+| 👋 **Boas-vindas e regulares** | Reconhecer quem sempre cola na live |
+| 🔁 **Resumo ao voltar** | Saber o que rolou enquanto você estava fora |
+| 🎤 **Esperar o dono falar** | Ele segura a leitura enquanto você está falando no microfone |
+| ⌨️ **Atalhos globais** | Controlar a leitura sem sair do jogo |
+| 📱 **Controle pelo celular** | Mexer na leitura pelo celular, na mesma rede Wi-Fi |
+| 💾 **Presets e perfis** | Guardar conjuntos de ajustes e trocar num clique |
+| 🧪 **Ensaio** | Testar tudo sem estar ao vivo |
+
+### 🖼️ Overlays para a tela da live
+
+- 🎨 **5 overlays prontos** para colar em qualquer OBS, com links para copiar
+- 📐 Posição e tamanho ajustáveis
+- 🔔 Alertas que aparecem na cena, no ritmo da leitura
+
+### 🖥️ Modo Só TTS (para quem usa outro OBS)
+
+- ✅ Usa **só a leitura do chat**, sem precisar do Golem Studio
+- 🔗 Botões para **copiar os links dos 5 overlays** e colar no seu OBS
+- 🎛️ **Controle do OBS externo** por WebSocket, com passo a passo — a senha fica **só no seu computador**
+
+### 🎲 Diversão com o chat
+
+- ⭐ **Pontos** para quem participa
+- 🎁 **Sorteio** entre quem está no chat
+- 📊 **Enquete** para o chat votar
+- 🎡 **Roda** da sorte
+- 📜 **Regras** do chat sempre à mão
+
+### 💾 Backup sem medo
+
+- 📦 **Exportar e importar** suas configurações
+- 🔒 **Sem senhas nem chaves** no backup — só os ajustes
+
+### 🤝 Ponte com o Golem Studio
+
+O TTS conversa com o **Golem Studio**: chat, presentes e alertas entram na cena da live, e os alertas da leitura podem ser arrastados e redimensionados na prévia. Um aplicativo ajuda o outro — é o ecossistema Golem trabalhando junto.
+
+---
+
+## ⬇️ Como instalar
+
+1. 📥 Baixe o **instalador do Golem TTS**
+2. ▶️ Execute o instalador no seu Windows
+3. 🛡️ Se aparecer a tela azul do Windows, siga o passo a passo do [aviso abaixo](#️-aviso-do-windows-na-primeira-instalação-smartscreen)
+4. 🧭 Abra o **Golem TTS** e siga o **assistente de primeira vez**: canal da Twitch, @ do TikTok e vozes
+5. 🗣️ Aperte **Ligar leitura** — e o chat começa a falar
+
+> ✅ Depois da primeira instalação, **você não instala mais nada na mão**: as atualizações chegam sozinhas, como explicado a seguir.
+
+## 🔄 Como funciona a atualização automática
+
+Este repositório é o **canal oficial de atualização** do Golem TTS:
+
+| 🔢 Passo | 🔄 O que acontece |
+|---|---|
+| 1️⃣ | Cada versão nova é publicada aqui: `atualizacao.json` (o manifesto, com versão, tamanho e código de conferência) + o pacote em `atualizacoes/` |
+| 2️⃣ | O aplicativo lê o manifesto e **percebe sozinho** quando há versão nova |
+| 3️⃣ | Clicando em **Atualizar** no aplicativo, ele baixa o pacote |
+| 4️⃣ | Ele **confere o tamanho e o código** do pacote, aplica e **reabre sozinho** |
+| 5️⃣ | Pronto: você já está na versão nova, sem baixar nem instalar arquivo na mão |
+
+Quem já tem o aplicativo não precisa fazer nada além de abrir: atualizar os arquivos aqui atualiza o PC de quem tiver o app.
+
+---
+
+## 🛡️ Aviso do Windows na primeira instalação (SmartScreen)
 
 Na primeira vez que o instalador é executado, o Windows pode mostrar a tela azul **"O Windows protegeu o computador"**, dizendo que o editor é desconhecido. Isso **não quer dizer que foi detectado vírus**: acontece porque o aplicativo ainda não tem assinatura digital paga, e o Windows desconfia de programa novo baixado da internet.
 
-Tentamos resolver isso do jeito certo, com a assinatura gratuita que existe para tirar essa janela, mas ela só é liberada para projeto que já tem reputação pública conhecida — e o Golem TTS ainda é novo, ainda não tem essa reputação. Por isso, por enquanto, essa parte não foi adiante.
+Eu tentei resolver isso do jeito certo, com a assinatura gratuita que existe para tirar essa janela, mas ela só é liberada para projeto que já tem reputação pública conhecida — e o Golem TTS ainda é novo, ainda não tem essa reputação. Por isso, por enquanto, essa parte não foi adiante.
 
-Infelizmente, então, por enquanto é confiar em nós. Se preferir conferir antes, pode mandar uma IA ou um antivírus analisar o pacote baixado daqui, para ver se tem vírus ou não — vai da preferência de cada um.
+Infelizmente, então, por enquanto é confiar em mim, **Pedrão_PH**. Se preferir conferir antes, pode mandar uma IA ou um antivírus analisar o pacote baixado daqui, para ver se tem vírus ou não — vai da preferência de cada um.
 
-E um lembrete: este leitor de chat é produzido e atualizado por uma pessoa só. Então tenham paciência com a gente: ele está crescendo, e cada atualização é feita com cuidado, uma de cada vez.
+E um lembrete: este leitor de chat é produzido e atualizado por uma pessoa só — **é só eu, Pedrão_PH, que produzo e atualizo**. Então tenham paciência comigo: ele está crescendo, e cada atualização é feita com cuidado, uma de cada vez.
 
-Para continuar a instalação:
+**Para continuar a instalação:**
 
 1. Clique em **"Mais informações"**
 2. Clique em **"Executar assim mesmo"**
 
-Isso só aparece na primeira instalação. As atualizações dentro do aplicativo não passam por essa tela.
+> ✅ Isso só aparece na **primeira instalação**. As atualizações dentro do aplicativo não passam por essa tela.
 
-## Crédito
+---
 
-Criado por **Pedrão_PH**, para as lives do Golem_Sinistro.
+## ❓ Perguntas frequentes
+
+**Preciso da senha da Twitch ou do TikTok?**
+Não. A leitura é só do chat público: canal da Twitch e @ do TikTok, sem senha nenhuma.
+
+**Dá para ler só uma plataforma?**
+Sim: só Twitch, só TikTok ou os dois — e a troca vale na hora.
+
+**Funciona com outro OBS, sem o Golem Studio?**
+Sim, no modo Só TTS: você copia os links dos 5 overlays e cola no seu OBS.
+
+**Preciso baixar a versão nova toda vez?**
+Não. O aplicativo percebe a versão nova por este repositório e, com um clique em Atualizar, aplica e reabre sozinho.
+
+**A tela azul do Windows quer dizer que tem vírus?**
+Não. É falta de assinatura digital paga e de reputação de programa novo — está explicado no aviso acima. Se quiser, mande uma IA ou antivírus analisar o pacote antes.
+
+**Quem faz o Golem TTS?**
+É só eu, Pedrão_PH, que produzo e atualizo — uma pessoa só, com paciência e uma atualização de cada vez.
+
+---
+
+<div align="center">
+
+### 🔴🟣 GOLEM TTS 🟣🔴
+
+**criado por Pedrão_PH** · para as lives do Golem_Sinistro
+
+<sub>Versão atual: **0.5.3** · Atualização automática por este repositório</sub>
+
+</div>
