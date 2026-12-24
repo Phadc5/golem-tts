@@ -1,1 +1,0 @@
-{"dependencies": {"tiktok-live-connector": "2.6.0"}, "description": "Golem TTS Live — leitura em voz alta do chat da Twitch e do TikTok. Criado por Pedrão_PH.", "engines": {"node": ">=22"}, "main": "server.js", "name": "golem-tts", "private": true, "scripts": {"start": "node server.js", "test": "node tests/test.js"}, "version": "0.5.3"}
