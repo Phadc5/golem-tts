@@ -1,57 +1,61 @@
-# Política de assinatura de código — Golem TTS Live
+# Code signing policy — Golem TTS Live
 
-Criado por Pedrão_PH. Este documento descreve como o projeto Golem TTS
-Live trata a assinatura digital dos seus executáveis Windows, seguindo o
-modelo da [SignPath Foundation](https://signpath.org/), que assina
-gratuitamente projetos de código aberto.
+Criado por Pedrão_PH.
 
-## Estado atual
+Free code signing provided by [SignPath.io](https://about.signpath.io/),
+certificate by [SignPath Foundation](https://signpath.org/).
 
-A assinatura ainda **não** está ativa: o projeto está preparando o pedido
-à SignPath Foundation. Até a aprovação, os executáveis podem disparar o
-aviso do Windows SmartScreen ("Mais informações → Executar assim mesmo",
-como explicado no README). Nenhum arquivo deste repositório deve ser
-descrito como assinado antes de a assinatura estar de fato aplicada e
-conferida.
+Status: the application to the SignPath Foundation free code-signing
+program for open-source projects is in preparation; signing is **not yet
+active** and current downloads are unsigned (Windows SmartScreen may warn
+on first run — see the README). The attribution above is the policy that
+applies to releases signed under that program once approved. No file from
+this repository should be described as signed until a signature is
+actually applied and verified.
 
-## Papéis
+## Team roles
 
-- **Autor e mantenedor:** Pedrão_PH (conta GitHub `Phadc5`) — escreve o
-  código, revisa o que entra no repositório e aprova cada pedido de
-  assinatura.
-- **Revisor/aprovador de assinatura:** Pedrão_PH. Nenhuma assinatura é
-  pedida nem aprovada automaticamente; cada pedido passa por aprovação
-  manual do mantenedor depois de conferir o que foi montado.
-- **Colaboradores externos:** podem propor código por pull request, mas
-  não têm acesso a pedir ou aprovar assinatura. Código de terceiros só é
-  assinado depois de revisado e aceito no repositório pelo mantenedor.
+- Authors (committers): [Phadc5](https://github.com/Phadc5) (Pedrão_PH),
+  the project maintainer, trusted to modify the source code in this
+  repository (`Phadc5/golem-tts`) without additional review.
+- Reviewers: [Phadc5](https://github.com/Phadc5) (Pedrão_PH). Every
+  change proposed by non-committers (for example pull requests) is
+  reviewed by the maintainer before it is merged; contributors cannot
+  request or approve signing.
+- Approvers: [Phadc5](https://github.com/Phadc5) (Pedrão_PH). Every
+  signing request is approved manually, one by one, by the maintainer
+  after checking the version, the source commit and the SHA-256 of the
+  artifact. There is no automatic signing approval.
 
-## Regras
+Committers and reviewers: [Phadc5](https://github.com/Phadc5).
+Approvers: [Phadc5](https://github.com/Phadc5).
 
-1. Só é assinado o que foi montado a partir do código-fonte público deste
-   repositório (`Phadc5/golem-tts`), pelo processo de build conferível
-   (`build-workflow.yml`, a ser ativado em `.github/workflows/build.yml` pelo mantenedor). Binário de origem desconhecida ou
-   montado fora desse processo não é assinado.
-2. A conta GitHub do mantenedor usa autenticação de dois fatores (2FA)
-   ativada, e o acesso ao repositório e ao serviço de assinatura é só
-   dele.
-3. Nenhuma chave privada de assinatura fica neste repositório nem no PC
-   do mantenedor: a chave fica com o serviço de assinatura (SignPath),
-   conforme o modelo da fundação.
-4. Cada pedido de assinatura é aprovado manualmente, um a um, depois de
-   conferir versão, conteúdo do pacote e SHA-256. Não existe aprovação
-   automática nem assinatura em lote sem conferência.
-5. O manifesto de atualização (`atualizacao.json`) continua publicando o
-   SHA-256 do pacote, e o aplicativo continua validando esse código antes
-   de atualizar, com ou sem assinatura.
-6. Se algum arquivo assinado for encontrado com problema, a versão é
-   retirada do fluxo de atualização e o fato é registrado no repositório.
+## Rules
 
-## Privacidade
+1. Only artifacts built from the public source code of this repository
+   (the verifiable GitHub Actions build in `.github/workflows/build.yml`) are signed. Binaries of unknown origin, or built
+   outside that verifiable process, are never signed. Upstream
+   open-source binaries are not signed with this project's certificate.
+2. All team members must use multi-factor authentication for both
+   SignPath and GitHub access. No private signing key is stored in this
+   repository or on the maintainer's PC; signing is performed by the
+   SignPath service under the SignPath Foundation certificate.
+3. The update manifest (`atualizacao.json`) keeps publishing the SHA-256
+   of each update package, and the application keeps verifying it before
+   updating, with or without code signing.
+4. The software announces its system changes in the README/installer
+   (install folder, Desktop shortcut, and Node.js/ffmpeg via `winget`
+   only if missing) and can be uninstalled as described in the README
+   and [PRIVACY.md](PRIVACY.md).
+5. If a signed file is ever found to be compromised or in violation of
+   this policy, distribution of that version stops, the case is
+   investigated with the SignPath Foundation, and revocation is
+   requested if warranted.
 
-O Golem TTS Live não coleta dados de quem usa: as configurações ficam no
-`config.json` local do PC da pessoa (incluindo a senha do websocket do
-OBS, se ela configurar, que nunca sai do PC dela). Para funcionar, o app
-se conecta ao chat público da Twitch, à live pública do TikTok e ao
-serviço gratuito de vozes do Microsoft Edge. Nenhuma chave, senha ou
-token fica neste repositório.
+## Privacy policy
+
+See [PRIVACY.md](PRIVACY.md). In short: this program will not transfer
+any information to other networked systems unless specifically requested
+by the user or the person installing or operating it. The privacy
+policies of the third-party services the application connects to at the
+user's request are listed in [PRIVACY.md](PRIVACY.md).

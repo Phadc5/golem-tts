@@ -9,6 +9,45 @@ opcional do OBS. Não pede login, senha nem chave de nenhuma plataforma:
 na Twitch lê o chat público de forma anônima e no TikTok só precisa do
 @ público com a live no ar.
 
+## Download (Windows) — Golem TTS Live 0.5.3
+
+O Golem TTS Live lê o chat da Twitch e do TikTok em voz alta durante a
+live (voz e tom diferentes por plataforma, filtros anti-spam, overlays
+para OBS, pontos/sorteio pelo chat e controle opcional do OBS), sem pedir
+login, senha nem chave de nenhuma plataforma.
+
+**Download público do instalador (versão 0.5.3, com `GolemTTS.exe`):**
+[GolemTTS-0.5.3-Instalador.zip.b64](download/GolemTTS-0.5.3-Instalador.zip.b64)
+(link direto:
+<https://raw.githubusercontent.com/Phadc5/golem-tts/main/download/GolemTTS-0.5.3-Instalador.zip.b64>)
+
+O arquivo vai codificado em base64 (`.zip.b64`), o mesmo formato dos
+pacotes de atualização deste repositório, porque a integração de
+publicação só aceita arquivos de texto. Para instalar, no PowerShell, na
+pasta onde o arquivo foi baixado:
+
+```powershell
+$b64 = Get-Content -Raw GolemTTS-0.5.3-Instalador.zip.b64
+[IO.File]::WriteAllBytes("$PWD\GolemTTS-0.5.3-Instalador.zip", [Convert]::FromBase64String($b64))
+Get-FileHash GolemTTS-0.5.3-Instalador.zip -Algorithm SHA256
+```
+
+SHA-256 do zip decodificado (confira antes de usar):
+
+```text
+df26b3b8a2c8ccade71afd686c0161b10d15922295cfdf32b8943d99e3017165
+```
+
+Depois extraia o zip e dê dois cliques em `Instalar Golem TTS.bat`.
+Mudanças no sistema: o instalador copia o app para
+`%USERPROFILE%\GolemTTS`, cria o atalho "Golem TTS" na Área de Trabalho
+e, só se faltar, instala o Node.js LTS gratuito via `winget` (e a
+biblioteca do TikTok via npm). Nada além disso. Para desinstalar: feche o
+app, apague `%USERPROFILE%\GolemTTS` e o atalho; o Node.js pode ser
+removido em Configurações > Aplicativos. Política de privacidade:
+[PRIVACY.md](PRIVACY.md). Code signing policy:
+[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) (seção abaixo).
+
 ## Estrutura deste repositório
 
 - `src/` — o motor do aplicativo (Node.js): `server.js`, interface
@@ -20,13 +59,14 @@ na Twitch lê o chat público de forma anônima e no TikTok só precisa do
   do aplicativo instalado. O app confere o manifesto, baixa o pacote
   `.zip.b64`, valida tamanho e SHA-256 e só então atualiza, preservando o
   `config.json` de quem usa. **Não apague nem altere esses arquivos na mão.**
-- `build-workflow.yml` — o workflow de build conferível (testes + zip do
-  payload + casca Windows como artefatos do GitHub Actions), pronto para
-  ser ativado: basta o mantenedor criar o arquivo
-  `.github/workflows/build.yml` neste repositório com este conteúdo
-  (a integração usada para publicar o código não tem permissão de criar
-  arquivos de workflow). Ele não publica release nem mexe no manifesto
-  de atualização.
+- `.github/workflows/build.yml` — o workflow de build conferível (testes
+  + zip do payload + casca Windows `GolemTTS.exe` como artefatos do
+  GitHub Actions), ativado pelo mantenedor. Ele não publica release nem
+  mexe no manifesto de atualização. (`build-workflow.yml`, na raiz, é a
+  cópia de referência do mesmo workflow.)
+- `download/` — o instalador público da versão atual (zip codificado em
+  base64, com `GolemTTS.exe`), descrito na seção Download acima.
+- `PRIVACY.md` — política de privacidade do aplicativo.
 - `CODE_SIGNING_POLICY.md` — política de assinatura de código do projeto.
 
 Versão do código em `src/`: **0.5.3** (a mesma do pacote de atualização
@@ -126,6 +166,8 @@ use o arquivo e avise pelo repositório.
 
 ## Privacidade
 
+Política completa: [PRIVACY.md](PRIVACY.md).
+
 - Nenhuma chave, senha ou token fica neste repositório.
 - As configurações de quem usa (canais, vozes e, se a pessoa configurar,
   a senha do websocket do OBS dela) ficam só no `config.json` do PC dela,
@@ -133,6 +175,33 @@ use o arquivo e avise pelo repositório.
 - Para funcionar, o app se conecta ao chat público da Twitch, à live
   pública do TikTok e ao serviço gratuito de vozes do Microsoft Edge;
   sem internet para esse serviço, ele cai para a voz local do sistema.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/),
+certificate by [SignPath Foundation](https://signpath.org/).
+
+Status: the application to the SignPath Foundation free code-signing
+program for open-source projects is in preparation; signing is not yet
+active and current downloads are unsigned (see the SmartScreen note
+above). The attribution above is the policy that applies to releases
+signed under that program once approved.
+
+- Authors (committers): [Phadc5](https://github.com/Phadc5) (Pedrão_PH)
+- Reviewers: [Phadc5](https://github.com/Phadc5) (Pedrão_PH) — every
+  change proposed by non-committers is reviewed by the maintainer before
+  merging.
+- Approvers: [Phadc5](https://github.com/Phadc5) (Pedrão_PH) — every
+  signing request is approved manually, one by one, after checking the
+  version, source commit and SHA-256. No automatic signing approval.
+
+Committers and reviewers: [Phadc5](https://github.com/Phadc5).
+Approvers: [Phadc5](https://github.com/Phadc5).
+
+Full policy: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+Privacy policy: [PRIVACY.md](PRIVACY.md) — this program will not transfer
+any information to other networked systems unless specifically requested
+by the user or the person installing or operating it.
 
 ## Licença
 
