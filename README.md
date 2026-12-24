@@ -6,9 +6,11 @@
 
 **Você joga. Ele lê. Uma voz para cada plataforma, para saber de onde veio só de ouvir.**
 
-![Versão atual](https://img.shields.io/badge/vers%C3%A3o%20atual-0.5.3-dc2626?style=for-the-badge)
+![Versão atual](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPhadc5%2Fgolem-tts%2Fmain%2Fatualizacao.json&query=%24.version&label=vers%C3%A3o%20atual&color=dc2626&style=for-the-badge)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-7c3aed?style=for-the-badge)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-autom%C3%A1tica-16a34a?style=for-the-badge)
+
+<sub>🔄 O selo de versão acima lê direto do `atualizacao.json` deste repositório: quando sai versão nova, ele mostra a nova sozinho, sem precisar editar esta página.</sub>
 
 ### ✍️ criado por **Pedrão_PH**
 
@@ -22,7 +24,9 @@
 
 ## 📌 Índice
 
+- [🆕 Novidades da versão atual](#-novidades-da-versão-atual)
 - [🎯 O que é](#-o-que-é)
+- [📸 Telas do aplicativo](#-telas-do-aplicativo)
 - [👥 Para quem é](#-para-quem-é)
 - [✨ Recursos detalhados](#-recursos-detalhados)
 - [⬇️ Como instalar](#️-como-instalar)
@@ -30,6 +34,20 @@
 - [🛡️ Aviso do Windows na primeira instalação](#️-aviso-do-windows-na-primeira-instalação-smartscreen)
 - [❓ Perguntas frequentes](#-perguntas-frequentes)
 - [✍️ Crédito](#️-crédito)
+
+---
+
+## 🆕 Novidades da versão atual
+
+> 📌 Esta seção é atualizada a cada versão nova, junto com a publicação: o que chegou, o que foi arrumado e os bugs corrigidos daquela versão entram aqui. A versão de hoje é a do selo no topo desta página.
+
+### 🔧 O que foi arrumado e bugs corrigidos na 0.5.3
+
+- 👋 **Primeira abertura mais clara e sem travar**: o assistente de primeira vez aparece só na primeira vez — não fica voltando a cada abertura.
+- 🔗 **Colar o link inteiro do canal agora funciona**: pode colar o endereço completo da Twitch/TikTok que ele entende, sem precisar recortar só o nome.
+- 📦 **Biblioteca do TikTok completa no pacote**, com a instalação dela conferida — menos chance de a leitura do TikTok falhar por arquivo faltando.
+
+> 💡 Na versão anterior chegou o **modo Só TTS** (para quem usa outro OBS), os botões de copiar os links dos overlays para qualquer OBS, o controle do OBS externo e a escolha de saída de som separada.
 
 ---
 
@@ -125,6 +143,30 @@ O TTS conversa com o **Golem Studio**: chat, presentes e alertas entram na cena 
 
 ---
 
+## 📸 Telas do aplicativo
+
+<div align="center">
+
+<img src="imagens/tts-assistente.svg" alt="Tela real do Golem TTS: assistente de primeira vez" width="920">
+
+<sub>👋 <b>Assistente de primeira vez</b> — escolha se usa o Golem Studio, outro OBS ou só o TTS, e ele já deixa tudo configurado do seu jeito.</sub>
+
+<img src="imagens/tts-vozes.svg" alt="Tela real do Golem TTS: vozes da Twitch e do TikTok" width="920">
+
+<sub>🎙️ <b>Vozes</b> — uma voz para a Twitch e outra para o TikTok, com estilos e prévia de cada uma.</sub>
+
+<img src="imagens/tts-obs.svg" alt="Tela real do Golem TTS: overlays para OBS" width="920">
+
+<sub>🖼️ <b>Overlays para OBS</b> — copie o link e cole no OBS (o nosso ou o de fora): tudo junto, só alerta, só chat, só meta, enquete/roda.</sub>
+
+<img src="imagens/tts-diversao.svg" alt="Tela real do Golem TTS: pontos, sorteio, enquete e roda" width="920">
+
+<sub>🎲 <b>Pontos, sorteio, enquete e roda</b> — diversão com o chat, tudo ligável e desligável.</sub>
+
+</div>
+
+---
+
 ## ⬇️ Como instalar
 
 1. 📥 Baixe o **instalador do Golem TTS**
@@ -198,6 +240,6 @@ Não. É falta de assinatura digital paga e de reputação de programa novo — 
 
 **criado por Pedrão_PH** · para as lives do Golem_Sinistro
 
-<sub>Versão atual: **0.5.3** · Atualização automática por este repositório</sub>
+<sub>Versão atual: a do selo no topo desta página, lida direto do `atualizacao.json` · Atualização automática por este repositório</sub>
 
 </div>
