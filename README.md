@@ -38,6 +38,12 @@ A primeira instalação é feita pelo instalador do Golem TTS. Depois de instala
 
 Na primeira vez que o instalador é executado, o Windows pode mostrar a tela azul **"O Windows protegeu o computador"**, dizendo que o editor é desconhecido. Isso **não quer dizer que foi detectado vírus**: acontece porque o aplicativo ainda não tem assinatura digital paga, e o Windows desconfia de programa novo baixado da internet.
 
+Tentamos resolver isso do jeito certo, com a assinatura gratuita que existe para tirar essa janela, mas ela só é liberada para projeto que já tem reputação pública conhecida — e o Golem TTS ainda é novo, ainda não tem essa reputação. Por isso, por enquanto, essa parte não foi adiante.
+
+Infelizmente, então, por enquanto é confiar em nós. Se preferir conferir antes, pode mandar uma IA ou um antivírus analisar o pacote baixado daqui, para ver se tem vírus ou não — vai da preferência de cada um.
+
+E um lembrete: este leitor de chat é produzido e atualizado por uma pessoa só. Então tenham paciência com a gente: ele está crescendo, e cada atualização é feita com cuidado, uma de cada vez.
+
 Para continuar a instalação:
 
 1. Clique em **"Mais informações"**
