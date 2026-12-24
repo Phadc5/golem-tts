@@ -1,8 +1,8 @@
 {
-  "version": "0.5.2",
-  "url": "https://raw.githubusercontent.com/Phadc5/golem-tts/main/atualizacoes/GolemTTS-0.5.2.zip.b64",
+  "version": "0.5.3",
+  "url": "https://raw.githubusercontent.com/Phadc5/golem-tts/main/atualizacoes/GolemTTS-0.5.3.zip.b64",
   "encoding": "base64",
-  "sha256": "5a835861aec2c10c022655d18dd16c07dc579f2158586c378ded2c301d66e654",
-  "size": 1047876,
-  "notes": "Modo OBS externo: assistente de primeira vez (Golem Studio, outro OBS ou so o TTS), botoes Copiar link para o OBS em cada overlay, passo a passo do controle do OBS com teste de cena e de fonte/alerta, e escolha da saida de som da voz para faixa separada no OBS de fora"
+  "sha256": "43a840800f5fb3bf75b2ec88d3b7ad657e9b4256c82446f13af474f37857f4ab",
+  "size": 1048715,
+  "notes": "Correcoes do teste de primeira vez: primeira abertura mais clara e sem travar, package.json da biblioteca do TikTok no pacote e instalacao dela conferida"
 }
