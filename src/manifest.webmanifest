@@ -1,0 +1,36 @@
+{
+  "name": "Golem TTS Live",
+  "short_name": "Golem TTS",
+  "lang": "pt-BR",
+  "description": "Leitura em voz alta do chat da Twitch e do TikTok. Criado por Pedrão_PH.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "background_color": "#070708",
+  "theme_color": "#160708",
+  "icons": [
+    {
+      "src": "/golem-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/golem-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/golem-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

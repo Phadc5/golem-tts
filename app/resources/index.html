@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golem TTS Live</title>
+<link rel="icon" type="image/png" href="/icons/appIcon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Barra de titulo propria (janela borderless) -->
+  <header id="titlebar">
+    <div id="titlebar-drag">
+      <img id="logo" src="/icons/trayIcon.png" alt="">
+      <span id="app-title">Golem TTS Live</span>
+      <span id="app-subtitle">criado por Pedrão_PH</span>
+    </div>
+    <nav id="window-buttons" aria-label="Botões da janela">
+      <button id="btn-min" type="button" title="Minimizar" aria-label="Minimizar">&#x2013;</button>
+      <button id="btn-max" type="button" title="Maximizar / restaurar" aria-label="Maximizar ou restaurar">&#x25A1;</button>
+      <button id="btn-close" type="button" title="Fechar para a bandeja" aria-label="Fechar para a bandeja">&#x2715;</button>
+    </nav>
+  </header>
+
+  <main id="content">
+    <!-- Tela de espera / erro enquanto o motor Node sobe -->
+    <section id="splash">
+      <img id="splash-logo" src="/icons/appIcon.png" alt="Golem">
+      <h1>Golem TTS Live</h1>
+      <p id="splash-msg">Ligando o motor…</p>
+      <div id="spinner" aria-hidden="true"></div>
+      <button id="btn-retry" type="button" hidden>Tentar de novo</button>
+      <p id="splash-hint" hidden>
+        Se continuar assim, confira se o Node.js está instalado neste PC
+        e se os arquivos do Golem TTS (server.js) estão na mesma pasta
+        deste programa. O registro do motor fica em <b>motor-erro.log</b>,
+        na pasta do app.
+      </p>
+    </section>
+
+    <!-- O app de verdade (servidor local, porta 4322) -->
+    <iframe id="app-frame" title="Golem TTS Live" allow="autoplay" hidden></iframe>
+  </main>
+
+  <script src="/js/neutralino.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

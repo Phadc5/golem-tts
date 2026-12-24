@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golem TTS — Overlay OBS</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;padding:0;background:transparent;overflow:hidden;
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#fff}
+  body.escuro{background:rgba(10,5,8,.72)}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;padding:28px;pointer-events:none}
+  body.pos-baixo #wrap{justify-content:flex-end} body.pos-topo #wrap{justify-content:flex-start}
+  body.pos-centro #wrap{justify-content:center;align-items:center;text-align:center}
+  .box{background:linear-gradient(135deg,rgba(22,7,10,.88),rgba(42,10,38,.88));
+    border:2px solid var(--cor,#dc2626);border-radius:18px;padding:14px 20px;
+    box-shadow:0 10px 34px rgba(0,0,0,.45);max-width:min(860px,92vw)}
+  #alert{display:none;font-size:calc(var(--fonte,28px)*1.25);font-weight:800;line-height:1.2}
+  #alert.show{display:block;animation:pop .35s ease}
+  #alert small{display:block;font-size:.55em;font-weight:600;opacity:.85;margin-top:4px}
+  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  #goal{display:none} #goal.show{display:block}
+  #goal .bar{height:18px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:8px}
+  #goal .fill{height:100%;width:0;background:var(--cor,#dc2626);border-radius:99px;transition:width .6s ease}
+  #goal b{font-size:var(--fonte,28px)} #goal span{opacity:.9}
+  #last{display:none;font-size:calc(var(--fonte,28px)*.72)} #last.show{display:block}
+  #counters{display:none;font-size:calc(var(--fonte,28px)*.8);font-weight:700} #counters.show{display:block}
+  #poll{display:none} #poll.show{display:block} #poll b{font-size:var(--fonte,28px)}
+  #poll .opt{margin-top:8px;font-size:calc(var(--fonte,28px)*.72)}
+  #poll .bar{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+  #poll .fill{height:100%;background:var(--cor,#dc2626);transition:width .5s ease}
+  #wheel{display:none;text-align:center;font-size:calc(var(--fonte,28px)*1.1);font-weight:800}
+  #wheel.show{display:block;animation:pop .35s ease}
+  #chat{display:none;flex-direction:column;gap:6px;max-width:min(560px,92vw)}
+  #chat.show{display:flex}
+  #chat .msg{background:rgba(15,6,10,.78);border-left:5px solid var(--cor,#dc2626);
+    border-radius:10px;padding:7px 12px;font-size:calc(var(--fonte,28px)*.68);line-height:1.3;
+    overflow:hidden;text-overflow:ellipsis}
+  #chat .tag{font-size:.72em;font-weight:800;text-transform:uppercase;opacity:.85;margin-right:6px}
+  #chat .tag.tt{color:#f9a8d4} #chat .tag.tw{color:#c4b5fd}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="box" id="alert"></div>
+  <div class="box" id="wheel"></div>
+  <div class="box" id="poll"></div>
+  <div class="box" id="goal"><b id="goalLabel">Meta</b> <span id="goalText"></span>
+    <div class="bar"><div class="fill" id="goalFill"></div></div></div>
+  <div class="box" id="counters"></div>
+  <div class="box" id="last"></div>
+  <div id="chat"></div>
+</div>
+<script>
+'use strict';
+// Overlay do Golem TTS para OBS (browser source). Enderecos:
+//   /overlay            tudo junto
+//   /overlay/alerta     so alerta de presente/seguidor/raid
+//   /overlay/chat       so caixa de chat
+//   /overlay/meta       so meta + contadores + ultimo evento
+//   /overlay/enquete    so enquete/roda/sorteio
+const parte = location.pathname.replace('/overlay','').replace(/^\//,'') || 'tudo';
+const $ = id => document.getElementById(id);
+let cfg = {}, engagement = {}, counters = { gift: 0, follow: 0 };
+try { Object.assign(counters, JSON.parse(localStorage.getItem('golem-tts-counters') || '{}')); } catch {}
+let alertTimer = null, wheelTimer = null;
+const chatMsgs = [];
+
+function esc(s){ const d=document.createElement('div'); d.textContent=String(s||''); return d.innerHTML; }
+function show(id, on){ $(id).classList.toggle('show', !!on); }
+function partOn(name){ return parte === 'tudo' || parte === name; }
+
+function applyCfg(){
+  document.documentElement.style.setProperty('--cor', cfg.overlayColor || '#dc2626');
+  document.documentElement.style.setProperty('--fonte', (cfg.overlayFont || 28) + 'px');
+  document.body.className = 'pos-' + (cfg.overlayPos || 'baixo') + (cfg.overlayBg === 'escuro' ? ' escuro' : '');
+  renderGoal(); renderCounters(); renderLast(); renderPoll(); renderChatVisibility();
+}
+function renderChatVisibility(){
+  show('chat', cfg.overlayOn !== false && cfg.overlayChat !== false && partOn('chat'));
+}
+function renderGoal(){
+  const on = cfg.overlayOn !== false && cfg.overlayGoal !== false && cfg.goalOn && (partOn('meta'));
+  show('goal', on);
+  if (!on) return;
+  const target = Math.max(1, Number(cfg.goalTarget) || 100);
+  const prog = Math.max(0, Number(engagement.goalProgress) || 0);
+  $('goalLabel').textContent = cfg.goalLabel || 'Meta de presentes';
+  $('goalText').textContent = prog + ' / ' + target + ' (' + Math.min(100, Math.round(prog / target * 100)) + '%)';
+  $('goalFill').style.width = Math.min(100, prog / target * 100) + '%';
+}
+function renderCounters(){
+  const on = cfg.overlayOn !== false && cfg.overlayCounters !== false && partOn('meta');
+  show('counters', on);
+  if (on) $('counters').textContent = '🎁 ' + counters.gift + ' presentes · ➕ ' + counters.follow + ' seguidores novos';
+}
+function renderLast(){
+  const ev = engagement.lastEvent;
+  const on = cfg.overlayOn !== false && cfg.overlayLast !== false && partOn('meta') && !!ev;
+  show('last', on);
+  if (on) $('last').innerHTML = 'Último: <b>' + esc(ev.user) + '</b> ' + esc(ev.text);
+}
+function renderPoll(){
+  const poll = engagement.poll;
+  const on = cfg.overlayOn !== false && cfg.overlayPoll !== false && partOn('enquete') && !!poll;
+  show('poll', on);
+  if (!on) return;
+  const total = Math.max(1, poll.total || 0);
+  $('poll').innerHTML = '<b>📊 ' + esc(poll.question) + '</b>' + poll.options.map((o, i) =>
+    '<div class="opt">' + (i + 1) + '. ' + esc(o) + ' — ' + poll.counts[i] + ' votos' +
+    '<div class="bar"><div class="fill" style="width:' + Math.round(poll.counts[i] / total * 100) + '%"></div></div></div>'
+  ).join('') + '<div class="opt">Vote no chat: !voto número</div>';
+}
+function showAlert(icon, title, sub){
+  if (cfg.overlayOn === false || cfg.overlayAlert === false || !partOn('alerta')) return;
+  const el = $('alert');
+  el.innerHTML = icon + ' ' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '');
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(alertTimer);
+  alertTimer = setTimeout(() => el.classList.remove('show'), Math.max(1, Number(cfg.overlayAlertSec) || 6) * 1000);
+}
+function showWheel(text){
+  if (cfg.overlayOn === false || cfg.overlayWheel === false || !partOn('enquete')) return;
+  const el = $('wheel');
+  el.textContent = text;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => el.classList.remove('show'), Math.max(2, Number(cfg.overlayAlertSec) || 6) * 1000);
+}
+function pushChat(msg){
+  chatMsgs.push(msg);
+  const max = Math.max(1, Number(cfg.overlayChatMax) || 8);
+  while (chatMsgs.length > max) chatMsgs.shift();
+  $('chat').innerHTML = chatMsgs.map(m =>
+    '<div class="msg"><span class="tag ' + (m.platform === 'tiktok' ? 'tt' : 'tw') + '">' + esc(m.platform) +
+    '</span><b>' + esc(m.user) + ':</b> ' + esc(m.text) + '</div>').join('');
+  renderChatVisibility();
+}
+async function loadState(){
+  try {
+    const r = await fetch('/api/overlay-state'); const d = await r.json();
+    if (d.extras) cfg = d.extras;
+    if (d.engagement) engagement = d.engagement;
+    applyCfg();
+  } catch {}
+}
+function connect(){
+  const es = new EventSource('/events');
+  es.onmessage = e => {
+    let msg; try { msg = JSON.parse(e.data); } catch { return; }
+    if (msg.type === 'engagement') {
+      engagement = msg.engagement || engagement;
+      renderGoal(); renderLast(); renderPoll();
+      if (msg.giveawayWinner) showWheel('🎉 Sorteio: ' + msg.giveawayWinner.user + ' ganhou!');
+      if (msg.wheelWinner) showWheel('🎡 A roda parou em ' + msg.wheelWinner + '!');
+      if (msg.pollEnded) showWheel('📊 Enquete encerrada!');
+      return;
+    }
+    if (msg.type !== 'chat') return;
+    const conta = !msg.rehearsal || cfg.rehearsalCount;
+    if (msg.kind === 'gift') { if (conta) counters.gift += (cfg.countersGiftQty && Number(msg.giftCount) > 0) ? Number(msg.giftCount) : 1; showAlert('🎁', msg.user + ' ' + msg.text, msg.platform === 'tiktok' ? 'TikTok' : 'Twitch'); }
+    else if (msg.kind === 'follow') { if (conta) counters.follow += 1; showAlert('➕', msg.user + ' começou a seguir!', msg.platform === 'tiktok' ? 'TikTok' : 'Twitch'); }
+    else if (msg.kind === 'raid') showAlert('🚀', msg.user + ' ' + msg.text, 'Raid na Twitch');
+    else if (msg.kind === 'join') showAlert('👋', msg.user + ' entrou na live', msg.platform === 'tiktok' ? 'TikTok' : 'Twitch');
+    else pushChat(msg);
+    try { localStorage.setItem('golem-tts-counters', JSON.stringify(counters)); } catch {}
+    renderCounters();
+  };
+  es.onerror = () => { es.close(); setTimeout(connect, 3000); };
+}
+loadState();
+setInterval(loadState, 15000); // ajustes mudam sem recarregar a fonte no OBS
+connect();
+</script>
+</body>
+</html>

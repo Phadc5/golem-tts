@@ -1,0 +1,14 @@
+{
+  "name": "golem-tts-app",
+  "version": "1.0.0",
+  "description": "Casca nativa Windows do Golem TTS Live (Neutralinojs/WebView2). criado por Pedrão_PH",
+  "scripts": {
+    "update": "neu update",
+    "build": "neu build --release",
+    "run": "neu run"
+  },
+  "devDependencies": {
+    "@neutralinojs/neu": "11.8.0"
+  },
+  "private": true
+}
