@@ -16,18 +16,23 @@ live (voz e tom diferentes por plataforma, filtros anti-spam, overlays
 para OBS, pontos/sorteio pelo chat e controle opcional do OBS), sem pedir
 login, senha nem chave de nenhuma plataforma.
 
-**Download público do instalador (versão 0.5.3, com `GolemTTS.exe`):**
-[GolemTTS-0.5.3-Instalador.zip.b64](download/GolemTTS-0.5.3-Instalador.zip.b64)
-(link direto:
-<https://raw.githubusercontent.com/Phadc5/golem-tts/main/download/GolemTTS-0.5.3-Instalador.zip.b64>)
+**Download público do instalador (versão 0.5.3, com `GolemTTS.exe`)** —
+baixe as 3 partes da pasta [download/](download/):
+[parte 1 de 3](download/GolemTTS-0.5.3-Instalador.zip.b64.parte1de3),
+[parte 2 de 3](download/GolemTTS-0.5.3-Instalador.zip.b64.parte2de3) e
+[parte 3 de 3](download/GolemTTS-0.5.3-Instalador.zip.b64.parte3de3)
+(links diretos em
+`https://raw.githubusercontent.com/Phadc5/golem-tts/main/download/` +
+nome do arquivo).
 
-O arquivo vai codificado em base64 (`.zip.b64`), o mesmo formato dos
-pacotes de atualização deste repositório, porque a integração de
-publicação só aceita arquivos de texto. Para instalar, no PowerShell, na
-pasta onde o arquivo foi baixado:
+O instalador vai codificado em base64 (`.zip.b64`, em partes pelo limite
+de tamanho da publicação), o mesmo formato dos pacotes de atualização
+deste repositório, porque a integração de publicação só aceita arquivos
+de texto. Para instalar, no PowerShell, na pasta onde as partes foram
+baixadas:
 
 ```powershell
-$b64 = Get-Content -Raw GolemTTS-0.5.3-Instalador.zip.b64
+$b64 = (Get-Content -Raw GolemTTS-0.5.3-Instalador.zip.b64.parte1de3) + (Get-Content -Raw GolemTTS-0.5.3-Instalador.zip.b64.parte2de3) + (Get-Content -Raw GolemTTS-0.5.3-Instalador.zip.b64.parte3de3)
 [IO.File]::WriteAllBytes("$PWD\GolemTTS-0.5.3-Instalador.zip", [Convert]::FromBase64String($b64))
 Get-FileHash GolemTTS-0.5.3-Instalador.zip -Algorithm SHA256
 ```
