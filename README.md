@@ -20,10 +20,13 @@ na Twitch lê o chat público de forma anônima e no TikTok só precisa do
   do aplicativo instalado. O app confere o manifesto, baixa o pacote
   `.zip.b64`, valida tamanho e SHA-256 e só então atualiza, preservando o
   `config.json` de quem usa. **Não apague nem altere esses arquivos na mão.**
-- `.github/workflows/build.yml` — monta o pacote a partir do código-fonte
-  (testes + zip do payload + casca Windows) e guarda como artefato do
-  GitHub Actions, para qualquer pessoa conferir o que entra no build.
-  Ele não publica release nem mexe no manifesto de atualização.
+- `build-workflow.yml` — o workflow de build conferível (testes + zip do
+  payload + casca Windows como artefatos do GitHub Actions), pronto para
+  ser ativado: basta o mantenedor criar o arquivo
+  `.github/workflows/build.yml` neste repositório com este conteúdo
+  (a integração usada para publicar o código não tem permissão de criar
+  arquivos de workflow). Ele não publica release nem mexe no manifesto
+  de atualização.
 - `CODE_SIGNING_POLICY.md` — política de assinatura de código do projeto.
 
 Versão do código em `src/`: **0.5.3** (a mesma do pacote de atualização

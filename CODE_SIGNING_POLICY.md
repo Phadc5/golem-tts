@@ -30,7 +30,7 @@ conferida.
 
 1. Só é assinado o que foi montado a partir do código-fonte público deste
    repositório (`Phadc5/golem-tts`), pelo processo de build conferível
-   (`.github/workflows/build.yml`). Binário de origem desconhecida ou
+   (`build-workflow.yml`, a ser ativado em `.github/workflows/build.yml` pelo mantenedor). Binário de origem desconhecida ou
    montado fora desse processo não é assinado.
 2. A conta GitHub do mantenedor usa autenticação de dois fatores (2FA)
    ativada, e o acesso ao repositório e ao serviço de assinatura é só
