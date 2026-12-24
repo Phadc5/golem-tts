@@ -37,9 +37,10 @@
 
 ---
 
-## 🆕 Novidades da versão atual
+<!-- AUTO:NOVIDADES:INICIO -->
+## 🆕 Novidades da versão atual — 0.5.3
 
-> 📌 Esta seção é atualizada a cada versão nova, junto com a publicação: o que chegou, o que foi arrumado e os bugs corrigidos daquela versão entram aqui. A versão de hoje é a do selo no topo desta página.
+> 🤖 Esta seção se atualiza sozinha: um robô lê o `atualizacao.json` deste repositório de hora em hora (e na hora em que sai versão nova) e reescreve as novidades aqui. A versão de hoje é a do selo no topo.
 
 ### 🔧 O que foi arrumado e bugs corrigidos na 0.5.3
 
@@ -48,6 +49,7 @@
 - 📦 **Biblioteca do TikTok completa no pacote**, com a instalação dela conferida — menos chance de a leitura do TikTok falhar por arquivo faltando.
 
 > 💡 Na versão anterior chegou o **modo Só TTS** (para quem usa outro OBS), os botões de copiar os links dos overlays para qualquer OBS, o controle do OBS externo e a escolha de saída de som separada.
+<!-- AUTO:NOVIDADES:FIM -->
 
 ---
 
